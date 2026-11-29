@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test App"
+  short_description: "Write and run tests for web, API, and mobile changes"
+  default_prompt: "Use $test-app to add regression coverage for the changed behavior and run the relevant suites."

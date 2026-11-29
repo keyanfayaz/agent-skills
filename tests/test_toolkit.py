@@ -53,20 +53,31 @@ class Toolkit(unittest.TestCase):
             plugin = Path(tmp) / "packaged/engineering"
             for manifest in ("plugin.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json"):
                 self.assertTrue((plugin / manifest).is_file(), manifest)
-            for name in ("create-pr", "review-change", "verify-app"):
+            for skill_manifest in sorted((REPO / "plugins/engineering/skills").glob("*/SKILL.md")):
+                name = skill_manifest.parent.name
                 with self.subTest(skill=name), ZipFile(Path(tmp) / (name + ".zip")) as standalone:
                     standalone.extractall(Path(tmp) / "standalone")
                     skill = Path(tmp) / "standalone" / name
                     markdown = (skill / "SKILL.md").read_text()
                     self.assertRegex(markdown, rf"\A---\nname: {name}\ndescription: [^\n]+\n---\n")
-                    for path in skill.rglob("*.md"):
-                        relocated = plugin / "skills" / name / path.relative_to(skill)
-                        self.assertEqual(path.read_bytes(), relocated.read_bytes())
+                    source = skill_manifest.parent
+                    for path in source.rglob("*"):
+                        if not path.is_file() or path.name == ".DS_Store" or "__pycache__" in path.parts:
+                            continue
+                        relative = path.relative_to(source)
+                        contents = path.read_bytes()
+                        for archive_skill in (skill, plugin / "skills" / name):
+                            self.assertEqual(contents, (archive_skill / relative).read_bytes(), relative)
                     self.check_links(skill)
 
             for reference in ("coding-style.md", "setup-preferences.md"):
                 self.assertTrue((plugin / "skills/create-pr/references" / reference).is_file())
-            for resource in ("templates/AGENTS.md", "docs/setup.md", "docs/preferences.md", "docs/pending.md"):
+            for resource in (
+                "templates/AGENTS.md",
+                "docs/setup.md",
+                "docs/preferences.md",
+                "docs/pending.md",
+            ):
                 self.assertTrue((plugin / resource).is_file(), resource)
             self.check_links(plugin)
 
