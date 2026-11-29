@@ -77,7 +77,6 @@ class Toolkit(unittest.TestCase):
                 "docs/setup.md",
                 "docs/preferences.md",
                 "docs/pending.md",
-                "docs/testing-sources.md",
             ):
                 self.assertTrue((plugin / resource).is_file(), resource)
             self.check_links(plugin)

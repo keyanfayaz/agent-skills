@@ -20,4 +20,6 @@ xcodebuild test -workspace "$WORKSPACE" -scheme "$SCHEME" \
 
 Choose a fresh `.xcresult` path and attach the relevant failure or screenshot. If the simulator is unavailable, run supported host tests and identify the blocked iOS target.
 
+For a target migrating from XCTest or isolating async tests that run in parallel, see [Antoine van der Lee’s Swift Testing skill](https://github.com/AvdLee/Swift-Testing-Agent-Skill).
+
 [Apple testing in Xcode](https://developer.apple.com/documentation/xcode/testing) · [Swift Testing](https://developer.apple.com/documentation/testing/) · [XCUIAutomation](https://developer.apple.com/documentation/xcuiautomation)

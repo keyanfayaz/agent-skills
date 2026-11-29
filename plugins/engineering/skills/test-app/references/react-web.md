@@ -14,4 +14,6 @@ Read the package's scripts, lockfile, test setup, and Playwright or Cypress conf
 
 **Run.** Use the package script and match its runner. Examples with a pnpm lockfile and local binaries are `pnpm exec vitest run path/to/form.test.tsx` and `pnpm exec playwright test path/to/save.spec.ts`. Substitute existing paths and the configured browser project as needed. Reuse Playwright's `webServer` and `baseURL`. Wait for the expected UI state with a web-first assertion. Inspect the trace for a failed run.
 
+For exploratory checks in a project without a command to start both the API and frontend, use the server helper in [Anthropic’s webapp-testing skill](https://github.com/anthropics/skills/tree/main/skills/webapp-testing). Verify that a generated or repaired assertion still catches the original failure when using [Playwright Test Agents](https://playwright.dev/docs/test-agents).
+
 [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) · [Next.js testing guide](https://nextjs.org/docs/app/guides/testing) · [Vitest and async Server Components](https://nextjs.org/docs/app/guides/testing/vitest) · [Playwright practices](https://playwright.dev/docs/best-practices) · [Visual comparisons](https://playwright.dev/docs/test-snapshots)

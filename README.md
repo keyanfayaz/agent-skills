@@ -35,6 +35,6 @@ Try `$engineering:test-app` in Codex or `/engineering:test-app` in Claude Code w
 
 Use the optional [project setup guide](plugins/engineering/docs/setup.md) and [AGENTS.md template](plugins/engineering/templates/AGENTS.md) when a repo needs its own commands, conventions, or verification instructions. The plugin also includes [coding style](plugins/engineering/skills/create-pr/references/coding-style.md), [setup preferences](plugins/engineering/skills/create-pr/references/setup-preferences.md), [working conventions](plugins/engineering/docs/preferences.md), and [open decisions](plugins/engineering/docs/pending.md).
 
-The [testing sources and design choices](plugins/engineering/docs/testing-sources.md) compare upstream skills and explain when to reference or fork them. The [Playwright CI guide](plugins/engineering/skills/test-app/references/playwright-router.md) shows how to use the router action in a project with a browser suite.
+For GitHub Actions, use the [Playwright CI guide](plugins/engineering/skills/test-app/references/playwright-router.md) to run an existing browser suite and collect failure evidence.
 
 The review and verification skills and project guidance came from [KF Stack](https://github.com/keyanfayaz/kf-stack/tree/d04fe99d8f783b5da2618f9e7aa313ea8dfef424). The optional [Things AppleScript adapter](https://github.com/keyanfayaz/things-applescript) is maintained separately.
