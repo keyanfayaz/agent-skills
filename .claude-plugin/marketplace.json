@@ -9,8 +9,8 @@
   "plugins": [
     {
       "name": "engineering",
-      "description": "Review changes, verify Linear tickets, smoke-test builds, and create pull requests.",
-      "version": "0.4.0",
+      "description": "Engineering workflows for repositories, code review, application testing, and pull requests.",
+      "version": "0.6.0",
       "source": "./plugins/engineering"
     }
   ]

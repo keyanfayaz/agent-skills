@@ -20,6 +20,8 @@ Run from: [TODO]
 - Type-check: `[TODO or N/A]`
 - Focused tests: `[TODO]`
 - Full tests: `[TODO]`
+- API or database integration tests, working directory, and test service setup: [TODO or omit]
+- Browser or device UI tests, working directory, and required runtime: [TODO or omit]
 - Build: `[TODO or N/A]`
 
 Use the existing package manager and lockfile.
@@ -35,7 +37,8 @@ Use the existing package manager and lockfile.
 
 ## Skills and references
 
-- Relevant skills and when to use them: [TODO]
+- Use `test-app` for automated regression coverage and `verify-app` for a runtime acceptance check when those skills are available.
+- Other relevant skills and when to use them: [TODO or omit]
 - Project-local skills: `.agents/skills/<skill-name>/SKILL.md`, if used.
 - Canonical reference files: [TODO; use .agents/references/ if appropriate]
 
