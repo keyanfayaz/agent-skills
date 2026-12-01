@@ -1,13 +1,14 @@
 # Agent Skills
 
-I use the Engineering plugin in Codex and Claude Code to set up repositories, review changes, verify apps, and prepare pull requests. Install it once and use its skills across projects.
+I use the Engineering plugin in Codex and Claude Code to review changes, write regression tests, verify app behavior, and prepare pull requests. Install it once and use its skills across projects.
 
 - [Initialize repo](plugins/engineering/skills/initialize-repo/SKILL.md) sets up Git, connects GitHub when requested, and provides short README templates for apps and tools.
 - [Review change](plugins/engineering/skills/review-change/SKILL.md) checks a diff against the requested behavior and reports findings with their trigger, location, and impact.
+- [Test app](plugins/engineering/skills/test-app/SKILL.md) selects, writes, and runs unit, integration, and UI regression tests for Python APIs, React websites, native mobile apps, and Flutter.
 - [Verify app](plugins/engineering/skills/verify-app/SKILL.md) walks the affected user journeys and records what passed, failed, or still needs a runtime check.
 - [Create PR](plugins/engineering/skills/create-pr/SKILL.md) drafts, opens, or updates a pull request using the final diff and actual verification results.
 
-For example, after changing a signup form, ask **Review change** to check the diff against the acceptance criteria. Use **Verify app** to try a valid signup and an invalid submission, then ask **Create PR** to include the observed results.
+For example, if a signup form loses input on a rejected submission, ask **Test app** to reproduce it and add regression coverage. Use **Verify app** to walk the signup journey in a browser and **Create PR** to include the results.
 
 ## Install
 
@@ -29,11 +30,13 @@ claude plugin install engineering@keyan-agent-skills
 
 Start a new session and use `/engineering:create-pr`.
 
-Use `initialize-repo`, `review-change`, or `verify-app` in place of `create-pr`. To use a skill on its own, copy its whole folder from [skills](plugins/engineering/skills) into a supported skills directory. Each follows the [Agent Skills specification](https://agentskills.io/specification).
+Try `$engineering:test-app` in Codex or `/engineering:test-app` in Claude Code with a request such as “Cover the React form and the FastAPI validation error it displays.” Use `review-change` or `verify-app` for the other workflows. To use a skill on its own, copy its whole folder from [skills](plugins/engineering/skills) into a supported skills directory. Each follows the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Project guidance
 
 Use the optional [project setup guide](plugins/engineering/docs/setup.md) and [AGENTS.md template](plugins/engineering/templates/AGENTS.md) when a repo needs its own commands, conventions, or verification instructions. The plugin also includes [coding style](plugins/engineering/skills/create-pr/references/coding-style.md), [setup preferences](plugins/engineering/skills/create-pr/references/setup-preferences.md), [working conventions](plugins/engineering/docs/preferences.md), and [open decisions](plugins/engineering/docs/pending.md).
+
+For GitHub Actions, use the [Playwright CI guide](plugins/engineering/skills/test-app/references/playwright-router.md) to run an existing browser suite and collect failure evidence.
 
 The review and verification skills and project guidance came from [KF Stack](https://github.com/keyanfayaz/kf-stack/tree/d04fe99d8f783b5da2618f9e7aa313ea8dfef424). The optional [Things AppleScript adapter](https://github.com/keyanfayaz/things-applescript) is maintained separately.
 

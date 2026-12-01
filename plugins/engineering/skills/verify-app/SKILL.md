@@ -5,7 +5,7 @@ description: Verify a website or application against acceptance criteria using r
 
 # Verify application behavior
 
-Match the depth of verification to the changed behavior and its risk.
+Match the depth of verification to the changed behavior and its risk. When a finding needs repeatable regression coverage, the companion `test-app` skill can write and run the focused test.
 
 ## Establish the contract
 

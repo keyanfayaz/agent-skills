@@ -1,15 +1,15 @@
 {
   "name": "engineering",
-  "version": "0.4.0",
-  "description": "Set up repositories, review changes, verify apps, and create pull requests.",
+  "version": "0.6.0",
+  "description": "Engineering workflows for repositories, code review, application testing, and pull requests.",
   "author": {
     "name": "Keyan"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Engineering",
-    "shortDescription": "Repo setup, review, verification, and PRs",
-    "longDescription": "Set up repositories, review changes, verify apps, and create pull requests.",
+    "shortDescription": "Code review, testing, verification, and PRs",
+    "longDescription": "Engineering workflows for repositories, code review, application testing, and pull requests.",
     "developerName": "Keyan",
     "category": "Developer Tools",
     "capabilities": []
