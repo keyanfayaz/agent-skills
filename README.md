@@ -2,6 +2,7 @@
 
 I use the Engineering plugin in Codex and Claude Code to review changes, write regression tests, verify app behavior, and prepare pull requests. Install it once and use its skills across projects.
 
+- [Initialize repo](plugins/engineering/skills/initialize-repo/SKILL.md) sets up Git, connects GitHub when requested, and provides short README templates for apps and tools.
 - [Review change](plugins/engineering/skills/review-change/SKILL.md) checks a diff against the requested behavior and reports findings with their trigger, location, and impact.
 - [Test app](plugins/engineering/skills/test-app/SKILL.md) selects, writes, and runs unit, integration, and UI regression tests for Python APIs, React websites, native mobile apps, and Flutter.
 - [Verify](plugins/engineering/skills/verify/SKILL.md) takes a Linear ticket and checks each acceptance criterion against the build.
@@ -42,3 +43,15 @@ Use the optional [project setup guide](plugins/engineering/docs/setup.md) and [A
 For GitHub Actions, use the [Playwright CI guide](plugins/engineering/skills/test-app/references/playwright-router.md) to run an existing browser suite and collect failure evidence.
 
 The review and verification skills and project guidance came from [KF Stack](https://github.com/keyanfayaz/kf-stack/tree/d04fe99d8f783b5da2618f9e7aa313ea8dfef424). The optional [Things AppleScript adapter](https://github.com/keyanfayaz/things-applescript) is maintained separately.
+
+## Add a skill
+
+Add `plugins/engineering/skills/<skill-name>/SKILL.md` with a matching `name` and a `description` that says when to use it. Keep any linked resources in that skill's folder, and add the skill to the list above.
+
+With Python 3 and `zip` installed, run the tests and build both kinds of archives from the repo root.
+
+```sh
+python3 -B -m unittest discover tests
+scripts/build-zip.sh dist
+python3 -B scripts/build-plugins.py dist
+```
