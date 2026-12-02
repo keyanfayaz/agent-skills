@@ -9,8 +9,8 @@
   "plugins": [
     {
       "name": "engineering",
-      "description": "Review changes, write and run application tests, verify user journeys, and create pull requests.",
-      "version": "0.5.0",
+      "description": "Engineering workflows for repositories, code review, application testing, and pull requests.",
+      "version": "0.6.0",
       "source": "./plugins/engineering"
     }
   ]

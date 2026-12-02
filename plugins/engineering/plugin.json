@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering",
-  "version": "0.5.0",
-  "description": "Review changes, write and run application tests, verify user journeys, and create pull requests.",
+  "version": "0.6.0",
+  "description": "Engineering workflows for repositories, code review, application testing, and pull requests.",
   "author": {
     "name": "Keyan"
   },
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "Engineering",
         "shortDescription": "Code review, testing, verification, and PRs",
-        "longDescription": "Review changes, write and run application tests, verify user journeys, and create pull requests.",
+        "longDescription": "Engineering workflows for repositories, code review, application testing, and pull requests.",
         "developerName": "Keyan",
         "category": "Developer Tools",
         "capabilities": []

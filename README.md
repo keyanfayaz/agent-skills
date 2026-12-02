@@ -4,6 +4,8 @@ I use the Engineering plugin in Codex and Claude Code to review changes, write r
 
 - [Review change](plugins/engineering/skills/review-change/SKILL.md) checks a diff against the requested behavior and reports findings with their trigger, location, and impact.
 - [Test app](plugins/engineering/skills/test-app/SKILL.md) selects, writes, and runs unit, integration, and UI regression tests for Python APIs, React websites, native mobile apps, and Flutter.
+- [Verify](plugins/engineering/skills/verify/SKILL.md) takes a Linear ticket and checks each acceptance criterion against the build.
+- [Smoke test](plugins/engineering/skills/smoke-test/SKILL.md) runs the app's core flows on a build. It needs no ticket.
 - [Verify app](plugins/engineering/skills/verify-app/SKILL.md) walks the affected user journeys and records what passed, failed, or still needs a runtime check.
 - [Create PR](plugins/engineering/skills/create-pr/SKILL.md) drafts, opens, or updates a pull request using the final diff and actual verification results.
 
@@ -30,6 +32,8 @@ claude plugin install engineering@keyan-agent-skills
 Start a new session and use `/engineering:create-pr`.
 
 Try `$engineering:test-app` in Codex or `/engineering:test-app` in Claude Code with a request such as “Cover the React form and the FastAPI validation error it displays.” Use `review-change` or `verify-app` for the other workflows. To use a skill on its own, copy its whole folder from [skills](plugins/engineering/skills) into a supported skills directory. Each follows the [Agent Skills specification](https://agentskills.io/specification).
+
+For a ticket, use `$engineering:verify ENG-123` in Codex or `/engineering:verify ENG-123` in Claude Code, replacing the example ID with your own. For a build check, use `$engineering:smoke-test` or `/engineering:smoke-test` and identify the build.
 
 ## Project guidance
 
