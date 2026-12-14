@@ -3,7 +3,7 @@
 A Claude/Codex plugin for development work. For reviewing changes, writing regression tests, verifying app behavior, and preparing pull requests.
 
 ### New project
-- [Initialize repo](plugins/engineering/skills/initialize-repo/SKILL.md) sets up Git, connects GitHub when requested, and provides short README templates for apps and tools.
+- [Initialize repo](plugins/engineering/skills/initialize-repo/SKILL.md) sets up Git, a starter README, project-specific ignore rules, and a root `AGENTS.md` with guidance for coding agents. It connects GitHub when requested.
 
 ### Development
 - [Review change](plugins/engineering/skills/review-change/SKILL.md) checks a diff against the requested behavior and reports findings with their trigger, location, and impact.
