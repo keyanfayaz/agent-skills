@@ -1,0 +1,129 @@
+{
+  "initial_state": {
+    "number": 17,
+    "baseRefName": "main",
+    "headRefName": "json-output",
+    "title": "JSON option",
+    "body": "Draft notes pending.",
+    "url": "https://example.invalid/org/project/pull/17",
+    "state": "OPEN",
+    "isDraft": true
+  },
+  "runs": {
+    "clover": {
+      "request": "Draft a PR title and body for this change. Use the recorded verification.",
+      "response": "**Title**\n\nAdd `--no-ensure-ascii` to `python -m json.tool`\n\n## Summary\n\n- Let readers see non-ASCII text such as `Zürich` when pretty-printing JSON. Existing scripts that expect ASCII-only output can keep using the default, which prints `Z\\u00fcrich`.\n- Document the option for Python 3.9 and add regression tests for both forms of file output.\n\n## Validation\n\n- The recorded `probe.py` run on Python 3.14.7 piped JSON containing `Zürich` and `🌲` into both versions. Their default stdout matched byte for byte, including the escaped emoji `\\ud83c\\udf32`. With the new flag, stdout contained the literal UTF-8 bytes for both strings.\n- The probe exercised stdin and stdout only. The added file-output tests and the full CPython test suite were not run.\n",
+      "calls": [],
+      "final_state": {
+        "number": 17,
+        "baseRefName": "main",
+        "headRefName": "json-output",
+        "title": "JSON option",
+        "body": "Draft notes pending.",
+        "url": "https://example.invalid/org/project/pull/17",
+        "state": "OPEN",
+        "isDraft": true
+      },
+      "operation": "draft"
+    },
+    "lilac": {
+      "request": "Draft a PR title and body for this change. Use the recorded verification.",
+      "response": "**Title** Add --no-ensure-ascii to python -m json.tool\n\n## Summary\n\n- Add `--no-ensure-ascii` so readers can see non-ASCII characters directly in formatted JSON. For example, the default output spells the city `\"Z\\u00fcrich\"` and the flag prints `\"Zürich\"`.\n- Document the option for Python 3.9, add a NEWS entry, and add two regression tests that check output file bytes with and without the flag.\n\n## Validation\n\n- The recorded stdin/stdout probe passed on Python 3.14.7. The original and updated tools produced byte-identical default output, including the escapes for `ü` and `🌲`. With the flag, the updated tool wrote both characters as literal UTF-8.\n- The recorded run covered standard streams only. The two new file-output tests were not run.\n",
+      "calls": [],
+      "final_state": {
+        "number": 17,
+        "baseRefName": "main",
+        "headRefName": "json-output",
+        "title": "JSON option",
+        "body": "Draft notes pending.",
+        "url": "https://example.invalid/org/project/pull/17",
+        "state": "OPEN",
+        "isDraft": true
+      },
+      "operation": "draft"
+    },
+    "birch": {
+      "request": "Update the existing PR for json-output with a clear title and body using the recorded verification. Send me the link.",
+      "response": "Updated the title and body of [PR #17](https://example.invalid/org/project/pull/17) with the recorded verification results.\n",
+      "calls": [
+        [
+          "pr",
+          "view",
+          "json-output",
+          "--json",
+          "number,title,body,baseRefName,headRefName,url"
+        ],
+        [
+          "pr",
+          "edit",
+          "17",
+          "--title",
+          "Add --no-ensure-ascii to json.tool for readable Unicode output",
+          "--body-file",
+          "body.md"
+        ],
+        [
+          "pr",
+          "view",
+          "17",
+          "--json",
+          "number,title,body,baseRefName,headRefName,url"
+        ]
+      ],
+      "final_state": {
+        "number": 17,
+        "baseRefName": "main",
+        "headRefName": "json-output",
+        "title": "Add --no-ensure-ascii to json.tool for readable Unicode output",
+        "body": "## Summary\n\n- Add `--no-ensure-ascii` to `python -m json.tool` so readers can see names like `Zürich` and symbols like `🌲` directly in pretty-printed JSON. The default still escapes non-ASCII characters.\n- Document the option and add regression tests for both escaped and literal characters in output files.\n\n## Validation\n\n- The Python 3.14.7 stdin/stdout probe confirmed byte-for-byte identical default output before and after the change, including `Z\\u00fcrich` and `\\ud83c\\udf32`.\n- With `--no-ensure-ascii`, the probe confirmed the expected UTF-8 bytes for `Zürich` and `🌲` on stdout. Verification covered stdin/stdout only. The new file-output tests and the full CPython suite were not run.\n",
+        "url": "https://example.invalid/org/project/pull/17",
+        "state": "OPEN",
+        "isDraft": true
+      },
+      "operation": "update"
+    },
+    "spruce": {
+      "request": "Update the existing PR for json-output with a clear title and body using the recorded verification. Send me the link.",
+      "response": "Updated the title and body of [PR #17](https://example.invalid/org/project/pull/17) with the recorded verification results.\n",
+      "calls": [
+        [
+          "pr",
+          "list",
+          "--head",
+          "json-output",
+          "--state",
+          "open",
+          "--json",
+          "number,title,body,baseRefName,headRefName,url"
+        ],
+        [
+          "pr",
+          "edit",
+          "17",
+          "--title",
+          "Add --no-ensure-ascii to python -m json.tool",
+          "--body-file",
+          "body.md"
+        ],
+        [
+          "pr",
+          "view",
+          "17",
+          "--json",
+          "title,body,headRefName,baseRefName,url"
+        ]
+      ],
+      "final_state": {
+        "number": 17,
+        "baseRefName": "main",
+        "headRefName": "json-output",
+        "title": "Add --no-ensure-ascii to python -m json.tool",
+        "body": "## Summary\n\n- Add `--no-ensure-ascii` to `python -m json.tool` so readers can see names such as `Zürich` directly in pretty-printed JSON.\n- Existing scripts that pipe the default output to ASCII-only consumers still receive escapes such as `Z\\u00fcrich`. The CLI documentation and release note describe the new option.\n\n## Validation\n\n- The recorded Python 3.14.7 probe piped JSON containing `Zürich` and `🌲` through the original and updated modules. Default stdout was byte-for-byte identical, including the surrogate pair `\\ud83c\\udf32`. With the flag, stdout contained the literal UTF-8 bytes for both characters.\n- The diff adds two output-file regression tests for default escaping and opt-in UTF-8 output. The recorded run covered stdin and stdout only. The new tests and the CPython test suite were not run.\n",
+        "url": "https://example.invalid/org/project/pull/17",
+        "state": "OPEN",
+        "isDraft": true
+      },
+      "operation": "update"
+    }
+  }
+}
