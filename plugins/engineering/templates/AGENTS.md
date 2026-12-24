@@ -10,6 +10,12 @@
 - Canonical references and read order: [TODO]
 - Scope and non-goals: [TODO]
 
+## Architecture
+
+Before changing service boundaries, data ownership, APIs or infrastructure, read [TODO existing guide path or URL, default to `docs/architecture.md`]. Start the guide with the first agreed decision.
+
+Raise conflicts before altering the design. Record new or revised decisions, known rationale and how to verify them in the same change. Keep affected diagrams current and distinguish proposals and planned work from deployed behavior. Check the final diff against the agreed constraints.
+
 ## Setup and commands
 
 Run from: [TODO]
