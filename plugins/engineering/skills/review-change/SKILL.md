@@ -11,9 +11,13 @@ Ground findings in the requested outcome and the actual diff.
 
 Read the request, acceptance criteria, non-goals, and applicable AGENTS files. Identify the exact diff and base under review. State any inferred contract when the ticket or criteria are missing.
 
+For changes to service boundaries, data ownership, APIs or infrastructure, read the relevant architecture docs and accepted decisions. Compare the diff with the prior contract and any approved revision. Treat proposals and superseded records as context.
+
 ## Inspect
 
 Prioritize incorrect behavior, regressions, data integrity, security, compatibility, and missing verification of changed behavior. Report style only when it causes a concrete maintainability or correctness problem beyond existing automation.
+
+Flag a change that breaks an agreed constraint or leaves required architecture docs missing or misleading. Cite the affected decision or project rule, the changed behavior and its impact. If a source is inaccessible, report the verification gap. Respect the project's documentation format.
 
 Each finding includes:
 

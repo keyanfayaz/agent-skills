@@ -9,6 +9,12 @@ Use the shared Engineering plugin across projects. Follow these optional steps w
 5. Keep project facts and private references in that project. Where useful, point the root guide to its own `.agents/references/` files instead of expanding the guide.
 6. Review the diff and run the project's relevant checks before relying on the new instructions.
 
+## Architecture decisions
+
+Use [document-architecture](../skills/document-architecture/SKILL.md) to record the project's agreed design in its existing docs or `docs/architecture.md`. Link that source from `AGENTS.md` so future changes and reviews can check the same constraints. Keep personal defaults in [user instructions](../skills/create-pr/references/setup-preferences.md). A preference alone does not establish a project decision.
+
+Try `$engineering:document-architecture` in Codex or `/engineering:document-architecture` in Claude Code with “Record our decision that checkout must succeed during a mail outage. Delivery can wait. We haven't chosen a queue yet.”
+
 ## Skill layout
 
 ```text

@@ -12,5 +12,6 @@ These are observations from existing local files, adapted into reusable guidance
 | P6 | Verify the observable behavior and show evidence. Report compile results separately from runtime tests; name blocked prerequisites. Use screenshots for relevant visual behavior. | Existing personal verification skill and user-owned project verification guide. |
 | P7 | Keep generated writing restrained, direct, and free of filler. | Local memory and writing workflow, originally scoped to business writing. Carry the restraint preference cautiously; project voice rules stay with that project. |
 | P8 | Keep workflows lean and make the smallest code change that meets the request. | Explicit preference for repo setup and engineering work. |
+| P9 | Keep the project's agreed architecture in one maintained document. Update it alongside changes to backend and infrastructure contracts. | Explicit preference for project decisions, with separate records when the history matters. |
 
 The reusable skills here are concise adaptations of the personal review and verification workflows. Project implementations, commercial facts, detailed brand rules, internal instructions, and runtime memory content are not bundled.

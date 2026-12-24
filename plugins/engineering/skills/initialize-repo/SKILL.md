@@ -13,6 +13,12 @@ For a new repo, start with `README.md`, a root `AGENTS.md`, and a `.gitignore` m
 4. Add `.gitignore` entries for local configuration, dependencies, and generated output the project keeps out of Git. If setup requires environment variables, provide a tracked `.env.example` with the required names and safe sample values. Before a first commit, review the staged files for secrets and build output.
 5. When GitHub setup is requested, connect the specified repo or create one once the owner, name, and visibility are clear. When publishing, check the destination, verify the first push, and report the repo URL.
 
+## Architecture guidance
+
+When setting up `AGENTS.md`, link the project's architecture guide, including a documentation site if the project uses one. Include a rule to read it before changing backend or infrastructure contracts, raise conflicts, record agreed revisions alongside the change and verify the result against the guide.
+
+If no guide exists, include the instruction to start `docs/architecture.md` with the first agreed decision. If decisions are already settled, document them now with known reasons, tradeoffs, constraints and how to check them. Distinguish planned work from implemented behavior. Use `document-architecture` when available.
+
 ## Tool-specific instructions
 
 Keep shared guidance in `AGENTS.md`. Preserve existing tool-specific rules and add files only for a client the project uses.

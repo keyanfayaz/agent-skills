@@ -6,7 +6,8 @@ A Claude/Codex plugin for development work. For reviewing changes, writing regre
 - [Initialize repo](plugins/engineering/skills/initialize-repo/SKILL.md) sets up Git, a starter README, project-specific ignore rules, and a root `AGENTS.md` with guidance for coding agents. It connects GitHub when requested.
 
 ### Development
-- [Review change](plugins/engineering/skills/review-change/SKILL.md) checks a diff against the requested behavior and reports findings with their trigger, location, and impact.
+- [Document architecture](plugins/engineering/skills/document-architecture/SKILL.md) records backend and infrastructure decisions in the project's docs or `docs/architecture.md`.
+- [Review change](plugins/engineering/skills/review-change/SKILL.md) checks a diff against the requested behavior and agreed design, then reports findings with their trigger, location, and impact.
 - [Test app](plugins/engineering/skills/test-app/SKILL.md) selects, writes, and runs unit, integration, and UI regression tests for Python APIs, React websites, native mobile apps, and Flutter.
 - [Verify](plugins/engineering/skills/verify/SKILL.md) takes a Linear ticket and checks each acceptance criterion against the build.
 - [Smoke test](plugins/engineering/skills/smoke-test/SKILL.md) runs the app's core flows on a build. It needs no ticket.

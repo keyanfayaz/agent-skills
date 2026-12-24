@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Engineering workflows for repositories, code review, application testing, and pull requests.",
   "author": {
     "name": "Keyan"

@@ -10,7 +10,7 @@
     {
       "name": "engineering",
       "description": "Engineering workflows for repositories, code review, application testing, and pull requests.",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source": "./plugins/engineering"
     }
   ]
